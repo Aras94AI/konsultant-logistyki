@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arkadiusz Trojanowski – Konsultant logistyki i supply chain</title>
+<meta name="description" content="Arkadiusz Trojanowski – konsultant logistyki i supply chain w Szwecji (okolice Uppsali i Sztokholmu). Usprawnianie procesów, analizy przepływów, kontrola jakości, dokumentacja procesowa i wdrażanie nowych sposobów pracy.">
+<style>
+  :root {
+    --accent: #1b3a5c;       /* granat, kontrast z białym ok. 11:1 */
+    --accent-soft: #e8eef5;
+    --text: #1f2328;         /* kontrast z białym ok. 15:1 */
+    --muted: #4a5360;        /* kontrast z białym ok. 7.6:1 */
+    --line: #dde3ea;
+    --bg: #ffffff;
+    --bg-alt: #f6f8fa;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+  }
+  a { color: var(--accent); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .skip-link {
+    position: absolute; left: 1rem; top: -100px;
+    background: var(--accent); color: #fff; padding: .6rem 1rem;
+    border-radius: 4px; z-index: 100; text-decoration: none;
+  }
+  .skip-link:focus { top: 1rem; outline-color: #fff; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Nagłówek i menu */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; min-height: 64px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 650; color: var(--text); text-decoration: none; letter-spacing: .01em; }
+  .nav-toggle {
+    display: none; background: none; border: 1px solid var(--line); border-radius: 6px;
+    padding: .45rem .7rem; font: inherit; font-size: .95rem; color: var(--text); cursor: pointer;
+  }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: .95rem; padding: .3rem 0; }
+  .nav a:hover { color: var(--accent); text-decoration: underline; }
+
+  /* Sekcje */
+  section { padding: 5rem 0; scroll-margin-top: 64px; }
+  section.alt { background: var(--bg-alt); }
+  h1, h2, h3 { line-height: 1.25; color: var(--text); }
+  h2 { font-size: 1.75rem; margin: 0 0 .5rem; font-weight: 650; }
+  .section-lead { color: var(--muted); margin: 0 0 2.5rem; max-width: 60ch; }
+  .eyebrow {
+    display: inline-block; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: .75rem;
+  }
+
+  /* Hero */
+  .hero { padding: 7rem 0 6rem; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 .5rem; font-weight: 700; letter-spacing: -.01em; }
+  .hero .title { font-size: clamp(1.15rem, 2.2vw, 1.45rem); color: var(--accent); margin: 0 0 1.5rem; font-weight: 500; }
+  .hero .value { font-size: 1.2rem; color: var(--muted); max-width: 58ch; margin: 0 0 2.25rem; }
+  .hero .location { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .95rem; margin: 0 0 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .55rem;
+    background: var(--accent); color: #fff; text-decoration: none;
+    padding: .85rem 1.5rem; border-radius: 6px; font-weight: 600; border: 2px solid var(--accent);
+  }
+  .btn:hover { background: #142c47; border-color: #142c47; text-decoration: none; }
+  .btn-outline { background: transparent; color: var(--accent); }
+  .btn-outline:hover { background: var(--accent-soft); color: var(--accent); }
+
+  /* O mnie */
+  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+  .about p { margin: 0 0 1rem; max-width: 65ch; }
+  .facts { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--accent); }
+  .facts li { padding: .35rem 0 .35rem 1rem; color: var(--muted); }
+  .facts strong { color: var(--text); display: block; }
+
+  /* Karty usług */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 1.6rem;
+  }
+  .card .icon {
+    width: 44px; height: 44px; border-radius: 8px; background: var(--accent-soft);
+    display: grid; place-items: center; margin-bottom: 1rem; color: var(--accent);
+  }
+  .card h3 { font-size: 1.08rem; margin: 0 0 .5rem; font-weight: 650; }
+  .card p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+  /* Oś czasu */
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: .5rem; bottom: .5rem; width: 2px; background: var(--line);
+  }
+  .job { position: relative; padding: 0 0 2.75rem 2.5rem; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before {
+    content: ""; position: absolute; left: 0; top: .45rem; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
+  }
+  .job.current::before { background: var(--accent); }
+  .job h3 { font-size: 1.2rem; margin: 0; font-weight: 650; }
+  .job .company { margin: .1rem 0 .2rem; font-weight: 500; color: var(--accent); }
+  .job .meta { margin: 0 0 .8rem; color: var(--muted); font-size: .95rem; }
+  .job ul { margin: 0 0 .8rem; padding-left: 1.2rem; max-width: 72ch; }
+  .job li { margin-bottom: .25rem; }
+  .job .skills { font-size: .92rem; color: var(--muted); margin: 0; }
+  .tenure {
+    margin: 2.5rem 0 0; padding: 1rem 1.25rem; background: var(--accent-soft);
+    border-radius: 6px; color: var(--text); max-width: 72ch;
+  }
+
+  /* Tagi */
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .tags li {
+    border: 1px solid #b9c6d4; color: var(--accent); background: var(--bg);
+    padding: .4rem .9rem; border-radius: 999px; font-size: .95rem;
+  }
+
+  /* Jak pracuję */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; counter-reset: step; }
+  .steps li { counter-increment: step; border-top: 3px solid var(--accent); padding-top: 1rem; }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero); display: block;
+    font-size: .85rem; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: .35rem;
+  }
+  .steps h3 { font-size: 1.05rem; margin: 0 0 .4rem; }
+  .steps p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+  /* Kontakt */
+  .contact-list { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .9rem; }
+  .contact-list li { display: flex; align-items: center; gap: .8rem; }
+  .contact-list svg { color: var(--accent); flex: none; }
+  .contact-list .label { color: var(--muted); min-width: 5.5rem; }
+  .note { font-size: .88rem; color: var(--muted); margin: 1.5rem 0 0; font-style: italic; }
+
+  .site-footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .92rem; }
+
+  /* Responsywność */
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .about { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 1rem; }
+    section { padding: 3.5rem 0; }
+    .hero { padding: 4rem 0 3.5rem; }
+    .wrap { padding: 0 1.15rem; }
+    .cards, .steps { grid-template-columns: 1fr; }
+    .nav-toggle { display: inline-block; }
+    .nav { display: none; width: 100%; padding-bottom: 1rem; }
+    .nav.open { display: block; }
+    .nav ul { flex-direction: column; gap: .2rem; }
+    .nav a { display: block; padding: .5rem 0; font-size: 1rem; }
+    .contact-list li { flex-wrap: wrap; gap: .3rem .8rem; }
+    .contact-list .label { min-width: 0; }
+  }
+
+  /* Wydruk */
+  @media print {
+    @page { margin: 1.5cm; }
+    body { font-size: 11pt; color: #000; }
+    .site-header, .skip-link, .nav-toggle, .hero .btn, .contact .btn { display: none !important; }
+    section, .hero { padding: 1rem 0; }
+    section.alt { background: none; }
+    .card, .job, .steps li { break-inside: avoid; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .card { border-color: #999; }
+    .tags li { border-color: #999; color: #000; }
+    a { color: #000; text-decoration: none; }
+    .contact-list a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+    .tenure { background: none; border: 1px solid #999; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+<!-- Ikony SVG (lokalne, wbudowane) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2A5 5 0 0 1 21 19"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#start">Arkadiusz Trojanowski</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Główne menu">
+      <ul>
+        <li><a href="#o-mnie">O mnie</a></li>
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#doswiadczenie">Doświadczenie</a></li>
+        <li><a href="#kompetencje">Kompetencje</a></li>
+        <li><a href="#zlecenia">Współpraca</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="tresc">
+
+  <section class="hero" id="start" aria-labelledby="hero-h">
+    <div class="wrap">
+      <span class="eyebrow">Logistyka · Supply chain · Szwecja</span>
+      <h1 id="hero-h">Arkadiusz Trojanowski</h1>
+      <p class="title">Konsultant logistyki i supply chain</p>
+      <p class="value">Pomagam usprawniać przepływy logistyczne tak, aby praca w magazynie była bardziej efektywna, precyzyjna, a dostawy docierały na czas.</p>
+      <p class="location"><svg width="18" height="18" aria-hidden="true"><use href="#i-pin"/></svg> Okolice Uppsali i Sztokholmu, Szwecja</p>
+      <a class="btn" href="#kontakt">Skontaktuj się</a>
+    </div>
+  </section>
+
+  <section class="alt" id="o-mnie" aria-labelledby="o-mnie-h">
+    <div class="wrap about">
+      <div>
+        <h2 id="o-mnie-h">O mnie</h2>
+        <ul class="facts">
+          <li><strong>Od grudnia 2018</strong> w Dahl Sverige AB</li>
+          <li><strong>Od magazynu do procesów</strong> praca operacyjna, kierownicza i rozwojowa</li>
+          <li><strong>Bålsta i Järfälla</strong> miejsca pracy</li>
+        </ul>
+      </div>
+      <div>
+        <p>Łączę praktykę magazynową i kierowniczą z pracą procesową i systemową. Zaczynałem jako pracownik magazynu, przez ponad pięć lat kierowałem pracą zespołu jako Arbetsledare, a dziś jako Supply Chain Specialist w Dahl Sverige AB rozwijam i usprawniam przepływy logistyczne.</p>
+        <p>W Saint-Gobain Distribution Sweden AB, jako koordynator procesów, zajmowałem się testami, konfiguracją funkcji systemu, analizami i dokumentacją procesową w obszarze SCM.</p>
+        <p>Pracuję w oparciu o Lean i ciągłe doskonalenie. Działam jako łącznik między codzienną operacją a rozwojem: znajduję usprawnienia, wdrażam je i dbam o to, by nowe sposoby pracy rzeczywiście były stosowane.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="uslugi" aria-labelledby="uslugi-h">
+    <div class="wrap">
+      <h2 id="uslugi-h">Czym się zajmuję</h2>
+      <p class="section-lead">Obszary, w których mogę wesprzeć Twoją organizację w ramach zlecenia, wynikające bezpośrednio z mojego doświadczenia.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-flow"/></svg></div>
+          <h3>Usprawnianie procesów (Lean)</h3>
+          <p>Rozwój działalności i ciągłe doskonalenie przepływów logistycznych. Identyfikacja, priorytetyzacja i realizacja usprawnień w procesach i systemach.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-chart"/></svg></div>
+          <h3>Analizy i kontrola jakości</h3>
+          <p>Analizy, monitoring przepływów i kontrole jakości, ukierunkowane na efektywność, precyzję i terminowość dostaw.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg></div>
+          <h3>Wdrażanie nowych sposobów pracy</h3>
+          <p>Wprowadzanie zmian w codziennej operacji i dopilnowanie, aby nowe sposoby pracy były faktycznie stosowane.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-doc"/></svg></div>
+          <h3>Dokumentacja procesowa</h3>
+          <p>Mapy procesów, procedury i standardy, które porządkują pracę i ułatwiają jej utrzymanie oraz dalszy rozwój.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-gear"/></svg></div>
+          <h3>Systemy i narzędzia</h3>
+          <p>Optymalizacja narzędzi, procedur i użycia systemów. Konfiguracja nowych funkcji, testy i koordynacja testów przy rozwoju i utrzymaniu systemów.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-team"/></svg></div>
+          <h3>Kierowanie zespołem w magazynie</h3>
+          <p>Planowanie i rozdzielanie pracy, harmonogramy, monitorowanie KPI, coaching i rozmowy rozwojowe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="doswiadczenie" aria-labelledby="dosw-h">
+    <div class="wrap">
+      <h2 id="dosw-h">Doświadczenie</h2>
+      <p class="section-lead">Od najnowszego.</p>
+      <ol class="timeline">
+        <li class="job current">
+          <h3>Supply Chain Specialist</h3>
+          <p class="company">Dahl Sverige AB</p>
+          <p class="meta">sierpień 2025 – obecnie · Bålsta · hybrydowo</p>
+          <ul>
+            <li>Prowadzę rozwój działalności i ciągłe doskonalenie przepływów logistycznych.</li>
+            <li>Wykonuję analizy, monitoruję przepływy i prowadzę kontrole jakości.</li>
+            <li>Identyfikuję, priorytetyzuję i realizuję usprawnienia w procesach i systemach.</li>
+            <li>Dbam o wdrożenie i przestrzeganie nowych sposobów pracy.</li>
+            <li>Wspieram zespoły w optymalizacji narzędzi, procedur i użycia systemów.</li>
+            <li>Rozwijam dokumentację procesową i standardy.</li>
+            <li>Jestem łącznikiem między operacją a rozwojem.</li>
+          </ul>
+          <p class="skills">Kompetencje: Lean, doskonalenie procesów</p>
+        </li>
+        <li class="job">
+          <h3>Koordynator procesów (praktyka)</h3>
+          <p class="company">Saint-Gobain Distribution Sweden AB</p>
+          <p class="meta">listopad 2024 – kwiecień 2025 · Bålsta</p>
+          <ul>
+            <li>Wsparcie projektów w celu zapewnienia jakości.</li>
+            <li>Testy i koordynacja testów przy utrzymaniu i rozwoju systemów.</li>
+            <li>Konfiguracja nowych funkcji w systemie.</li>
+            <li>Udział w zgłoszeniach rozwojowych i projektach oraz ich prowadzenie.</li>
+            <li>Specjalistyczna wiedza o procesach i systemach SCM.</li>
+            <li>Analizy oraz dokumentacja: mapy procesów i procedury.</li>
+            <li>Systematyczne usprawnianie procesu i wsparcie operacji w metodach oraz realizacji rozwoju.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <h3>Brygadzista / Kierownik zmiany (Arbetsledare)</h3>
+          <p class="company">Dahl Sverige AB</p>
+          <p class="meta">styczeń 2020 – sierpień 2025 · Järfälla · na miejscu</p>
+          <ul>
+            <li>Prowadzenie, rozdzielanie i planowanie pracy dla płynnej codziennej operacji.</li>
+            <li>Układanie grafików i ocena metod pracy.</li>
+            <li>Śledzenie odchyleń, czasu pracy, produktywności i obecności.</li>
+            <li>Codzienne spotkania o BHP, jakości i statystykach.</li>
+            <li>Odpowiedzialność za coaching i rozmowy rozwojowe.</li>
+            <li>Faktury i budżet wspólnie z kierownikiem magazynu.</li>
+            <li>Osiąganie celów przez monitorowanie KPI i komunikację wyników.</li>
+          </ul>
+          <p class="skills">Kompetencje: rozwiązywanie problemów, przywództwo</p>
+        </li>
+        <li class="job">
+          <h3>Pracownik magazynu (Lagermedarbetare)</h3>
+          <p class="company">Dahl Sverige AB</p>
+          <p class="meta">grudzień 2018 – grudzień 2019 · Järfälla</p>
+          <ul>
+            <li>Obsługa wózków widłowych.</li>
+            <li>Kompletacja i pakowanie zamówień oraz kontrola ich zgodności.</li>
+            <li>Przeglądy i konserwacja wózków.</li>
+            <li>Inwentaryzacje.</li>
+            <li>Przestrzeganie zasad bezpieczeństwa.</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="tenure">Łącznie około 8 lat w Dahl Sverige AB (od grudnia 2018).</p>
+    </div>
+  </section>
+
+  <section id="kompetencje" aria-labelledby="komp-h">
+    <div class="wrap">
+      <h2 id="komp-h">Kompetencje</h2>
+      <p class="section-lead">Wynikające z dotychczasowej pracy.</p>
+      <ul class="tags">
+        <li>Lean</li>
+        <li>Doskonalenie procesów</li>
+        <li>Analizy</li>
+        <li>SCM (procesy i systemy)</li>
+        <li>Dokumentacja procesowa</li>
+        <li>Testy systemów</li>
+        <li>KPI</li>
+        <li>Przywództwo</li>
+        <li>Rozwiązywanie problemów</li>
+        <li>Coaching</li>
+        <li>Planowanie pracy</li>
+        <li>Kontrola jakości</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" id="zlecenia" aria-labelledby="zlec-h">
+    <div class="wrap">
+      <h2 id="zlec-h">Jak pracuję ze zleceniami</h2>
+      <p class="section-lead">Współpraca w formie zleceń, z jasno określonym zakresem i celem.</p>
+      <ol class="steps">
+        <li>
+          <h3>Rozmowa i zakres</h3>
+          <p>Ustalamy, czego dotyczy zlecenie, jaki jest cel i jak będziemy współpracować.</p>
+        </li>
+        <li>
+          <h3>Analiza stanu obecnego</h3>
+          <p>Przyglądam się przepływom, procesom i użyciu systemów w codziennej operacji.</p>
+        </li>
+        <li>
+          <h3>Plan usprawnień</h3>
+          <p>Wskazuję i priorytetyzuję usprawnienia oraz opisuję je w dokumentacji procesowej.</p>
+        </li>
+        <li>
+          <h3>Wdrożenie i dopilnowanie</h3>
+          <p>Wspieram wdrożenie i dbam o to, by nowe sposoby pracy były stosowane na co dzień.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt" aria-labelledby="kontakt-h">
+    <div class="wrap">
+      <h2 id="kontakt-h">Kontakt</h2>
+      <p class="section-lead">Chętnie porozmawiam o zleceniu w obszarze logistyki i supply chain.</p>
+      <ul class="contact-list">
+        <li><svg width="22" height="22" aria-hidden="true"><use href="#i-phone"/></svg><span class="label">Telefon</span><a href="tel:+46700000000">+46 70 000 00 00</a></li>
+        <li><svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg><span class="label">E-mail</span><a href="mailto:kontakt@przyklad-konsultant.se">kontakt@przyklad-konsultant.se</a></li>
+        <li><svg width="22" height="22" aria-hidden="true"><use href="#i-link"/></svg><span class="label">LinkedIn</span><span>linkedin.com/in/twoj-profil</span></li>
+        <li><svg width="22" height="22" aria-hidden="true"><use href="#i-pin"/></svg><span class="label">Lokalizacja</span><span>Okolice Uppsali i Sztokholmu, Szwecja</span></li>
+      </ul>
+      <a class="btn" href="mailto:kontakt@przyklad-konsultant.se?subject=Zapytanie%20o%20zlecenie"><svg width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg> Napisz e-mail</a>
+      <p class="note">Dane kontaktowe są przykładowe.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">&copy; <span id="rok">2026</span> Arkadiusz Trojanowski</div>
+</footer>
+
+<script>
+  // Rok w stopce
+  document.getElementById('rok').textContent = new Date().getFullYear();
+
+  // Menu na telefonie
+  (function () {
+    var btn = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('menu');
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
