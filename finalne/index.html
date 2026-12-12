@@ -104,28 +104,9 @@
   .card h3 { font-size: 1.08rem; margin: 0 0 .5rem; font-weight: 650; }
   .card p { margin: 0; color: var(--muted); font-size: .98rem; }
 
-  /* Oś czasu */
-  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-  .timeline::before {
-    content: ""; position: absolute; left: 7px; top: .5rem; bottom: .5rem; width: 2px; background: var(--line);
-  }
-  .job { position: relative; padding: 0 0 2.75rem 2.5rem; }
-  .job:last-child { padding-bottom: 0; }
-  .job::before {
-    content: ""; position: absolute; left: 0; top: .45rem; width: 16px; height: 16px;
-    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
-  }
-  .job.current::before { background: var(--accent); }
-  .job h3 { font-size: 1.2rem; margin: 0; font-weight: 650; }
-  .job .company { margin: .1rem 0 .2rem; font-weight: 500; color: var(--accent); }
-  .job .meta { margin: 0 0 .8rem; color: var(--muted); font-size: .95rem; }
-  .job ul { margin: 0 0 .8rem; padding-left: 1.2rem; max-width: 72ch; }
-  .job li { margin-bottom: .25rem; }
-  .job .skills { font-size: .92rem; color: var(--muted); margin: 0; }
-  .tenure {
-    margin: 2.5rem 0 0; padding: 1rem 1.25rem; background: var(--accent-soft);
-    border-radius: 6px; color: var(--text); max-width: 72ch;
-  }
+  /* Doświadczenie */
+  .experience { max-width: 72ch; margin-top: 1.25rem; }
+  .experience p { margin: 0; font-size: 1.08rem; }
 
   /* Tagi */
   .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -181,13 +162,12 @@
     .site-header, .skip-link, .nav-toggle, .hero .btn, .contact .btn { display: none !important; }
     section, .hero { padding: 1rem 0; }
     section.alt { background: none; }
-    .card, .job, .steps li { break-inside: avoid; }
+    .card, .steps li { break-inside: avoid; }
     .cards { grid-template-columns: repeat(2, 1fr); }
     .card { border-color: #999; }
     .tags li { border-color: #999; color: #000; }
     a { color: #000; text-decoration: none; }
     .contact-list a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
-    .tenure { background: none; border: 1px solid #999; }
   }
 </style>
 </head>
@@ -217,7 +197,7 @@
     <nav class="nav" id="menu" aria-label="Główne menu">
       <ul>
         <li><a href="#o-mnie">O mnie</a></li>
-        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#uslugi">W czym pomogę</a></li>
         <li><a href="#doswiadczenie">Doświadczenie</a></li>
         <li><a href="#kompetencje">Kompetencje</a></li>
         <li><a href="#zlecenia">Współpraca</a></li>
@@ -251,47 +231,46 @@
         </ul>
       </div>
       <div>
-        <p>Łączę praktykę magazynową i kierowniczą z pracą procesową i systemową. Zaczynałem jako pracownik magazynu, przez ponad pięć lat kierowałem pracą zespołu jako Arbetsledare, a dziś jako Supply Chain Specialist w Dahl Sverige AB rozwijam i usprawniam przepływy logistyczne.</p>
-        <p>W Saint-Gobain Distribution Sweden AB, jako koordynator procesów, zajmowałem się testami, konfiguracją funkcji systemu, analizami i dokumentacją procesową w obszarze SCM.</p>
-        <p>Pracuję w oparciu o Lean i ciągłe doskonalenie. Działam jako łącznik między codzienną operacją a rozwojem: znajduję usprawnienia, wdrażam je i dbam o to, by nowe sposoby pracy rzeczywiście były stosowane.</p>
+        <p>Łączę praktykę magazynową i kierowniczą z pracą procesową i systemową. Wiem, jak wygląda codzienna praca na hali, i wiem, jak przełożyć ją na procesy, procedury i ustawienia systemu.</p>
+        <p>Pracuję w oparciu o Lean i ciągłe doskonalenie. Jestem łącznikiem między codzienną operacją a rozwojem, a w pracy zależy mi na tym, żeby usprawnienia nie zostawały na papierze.</p>
       </div>
     </div>
   </section>
 
   <section id="uslugi" aria-labelledby="uslugi-h">
     <div class="wrap">
-      <h2 id="uslugi-h">Czym się zajmuję</h2>
-      <p class="section-lead">Obszary, w których mogę wesprzeć Twoją organizację w ramach zlecenia, wynikające bezpośrednio z mojego doświadczenia.</p>
+      <h2 id="uslugi-h">W czym mogę pomóc</h2>
+      <p class="section-lead">Sytuacje, w których mogę wesprzeć Twój magazyn lub dział logistyki w ramach zlecenia.</p>
       <div class="cards">
         <article class="card">
           <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-flow"/></svg></div>
-          <h3>Usprawnianie procesów (Lean)</h3>
-          <p>Rozwój działalności i ciągłe doskonalenie przepływów logistycznych. Identyfikacja, priorytetyzacja i realizacja usprawnień w procesach i systemach.</p>
+          <h3>Płynniejszy przepływ towaru</h3>
+          <p>Sprawdzę, gdzie praca i towar utykają po drodze, i wskażę, co warto uprościć w duchu Lean. Zaczniemy od zmian, które dają najwięcej.</p>
         </article>
         <article class="card">
           <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-chart"/></svg></div>
-          <h3>Analizy i kontrola jakości</h3>
-          <p>Analizy, monitoring przepływów i kontrole jakości, ukierunkowane na efektywność, precyzję i terminowość dostaw.</p>
+          <h3>Mniej błędów i opóźnień</h3>
+          <p>Pomogę ustalić, skąd biorą się pomyłki i spóźnione dostawy, oraz na bieżąco śledzić efektywność, precyzję i terminowość.</p>
         </article>
         <article class="card">
           <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg></div>
-          <h3>Wdrażanie nowych sposobów pracy</h3>
-          <p>Wprowadzanie zmian w codziennej operacji i dopilnowanie, aby nowe sposoby pracy były faktycznie stosowane.</p>
+          <h3>Zmiany, które zostają</h3>
+          <p>Pomogę wprowadzić nowy sposób pracy tak, żeby zespół naprawdę z niego korzystał, a nie wracał do starych nawyków.</p>
         </article>
         <article class="card">
           <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-doc"/></svg></div>
-          <h3>Dokumentacja procesowa</h3>
-          <p>Mapy procesów, procedury i standardy, które porządkują pracę i ułatwiają jej utrzymanie oraz dalszy rozwój.</p>
+          <h3>Jasne zasady pracy</h3>
+          <p>Spiszę procesy w formie map, procedur i standardów, żeby każdy wiedział, jak pracować, a ustalony sposób dało się utrzymać.</p>
         </article>
         <article class="card">
           <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-gear"/></svg></div>
-          <h3>Systemy i narzędzia</h3>
-          <p>Optymalizacja narzędzi, procedur i użycia systemów. Konfiguracja nowych funkcji, testy i koordynacja testów przy rozwoju i utrzymaniu systemów.</p>
+          <h3>System, który wspiera pracę</h3>
+          <p>Pomogę dopasować narzędzia i funkcje systemu do codziennej pracy, a przy zmianach w systemie zaplanuję i poprowadzę testy.</p>
         </article>
         <article class="card">
           <div class="icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-team"/></svg></div>
-          <h3>Kierowanie zespołem w magazynie</h3>
-          <p>Planowanie i rozdzielanie pracy, harmonogramy, monitorowanie KPI, coaching i rozmowy rozwojowe.</p>
+          <h3>Wsparcie dla kierowników zmian</h3>
+          <p>Pomogę ułożyć plan pracy i grafiki, wybrać sensowne KPI i prowadzić rozmowy z zespołem, tak by dzień w magazynie szedł płynnie.</p>
         </article>
       </div>
     </div>
@@ -300,66 +279,9 @@
   <section class="alt" id="doswiadczenie" aria-labelledby="dosw-h">
     <div class="wrap">
       <h2 id="dosw-h">Doświadczenie</h2>
-      <p class="section-lead">Od najnowszego.</p>
-      <ol class="timeline">
-        <li class="job current">
-          <h3>Supply Chain Specialist</h3>
-          <p class="company">Dahl Sverige AB</p>
-          <p class="meta">sierpień 2025 – obecnie · Bålsta · hybrydowo</p>
-          <ul>
-            <li>Prowadzę rozwój działalności i ciągłe doskonalenie przepływów logistycznych.</li>
-            <li>Wykonuję analizy, monitoruję przepływy i prowadzę kontrole jakości.</li>
-            <li>Identyfikuję, priorytetyzuję i realizuję usprawnienia w procesach i systemach.</li>
-            <li>Dbam o wdrożenie i przestrzeganie nowych sposobów pracy.</li>
-            <li>Wspieram zespoły w optymalizacji narzędzi, procedur i użycia systemów.</li>
-            <li>Rozwijam dokumentację procesową i standardy.</li>
-            <li>Jestem łącznikiem między operacją a rozwojem.</li>
-          </ul>
-          <p class="skills">Kompetencje: Lean, doskonalenie procesów</p>
-        </li>
-        <li class="job">
-          <h3>Koordynator procesów (praktyka)</h3>
-          <p class="company">Saint-Gobain Distribution Sweden AB</p>
-          <p class="meta">listopad 2024 – kwiecień 2025 · Bålsta</p>
-          <ul>
-            <li>Wsparcie projektów w celu zapewnienia jakości.</li>
-            <li>Testy i koordynacja testów przy utrzymaniu i rozwoju systemów.</li>
-            <li>Konfiguracja nowych funkcji w systemie.</li>
-            <li>Udział w zgłoszeniach rozwojowych i projektach oraz ich prowadzenie.</li>
-            <li>Specjalistyczna wiedza o procesach i systemach SCM.</li>
-            <li>Analizy oraz dokumentacja: mapy procesów i procedury.</li>
-            <li>Systematyczne usprawnianie procesu i wsparcie operacji w metodach oraz realizacji rozwoju.</li>
-          </ul>
-        </li>
-        <li class="job">
-          <h3>Brygadzista / Kierownik zmiany (Arbetsledare)</h3>
-          <p class="company">Dahl Sverige AB</p>
-          <p class="meta">styczeń 2020 – sierpień 2025 · Järfälla · na miejscu</p>
-          <ul>
-            <li>Prowadzenie, rozdzielanie i planowanie pracy dla płynnej codziennej operacji.</li>
-            <li>Układanie grafików i ocena metod pracy.</li>
-            <li>Śledzenie odchyleń, czasu pracy, produktywności i obecności.</li>
-            <li>Codzienne spotkania o BHP, jakości i statystykach.</li>
-            <li>Odpowiedzialność za coaching i rozmowy rozwojowe.</li>
-            <li>Faktury i budżet wspólnie z kierownikiem magazynu.</li>
-            <li>Osiąganie celów przez monitorowanie KPI i komunikację wyników.</li>
-          </ul>
-          <p class="skills">Kompetencje: rozwiązywanie problemów, przywództwo</p>
-        </li>
-        <li class="job">
-          <h3>Pracownik magazynu (Lagermedarbetare)</h3>
-          <p class="company">Dahl Sverige AB</p>
-          <p class="meta">grudzień 2018 – grudzień 2019 · Järfälla</p>
-          <ul>
-            <li>Obsługa wózków widłowych.</li>
-            <li>Kompletacja i pakowanie zamówień oraz kontrola ich zgodności.</li>
-            <li>Przeglądy i konserwacja wózków.</li>
-            <li>Inwentaryzacje.</li>
-            <li>Przestrzeganie zasad bezpieczeństwa.</li>
-          </ul>
-        </li>
-      </ol>
-      <p class="tenure">Łącznie około 8 lat w Dahl Sverige AB (od grudnia 2018).</p>
+      <div class="experience">
+        <p>Od grudnia 2018 pracuję w Dahl Sverige AB i znam logistykę magazynową od podstaw. Zaczynałem jako pracownik magazynu: kompletowałem i kontrolowałem zamówienia, jeździłem wózkami widłowymi i brałem udział w inwentaryzacjach. Przez ponad pięć lat jako Arbetsledare kierowałem pracą zespołu, planowałem grafiki, pilnowałem KPI i prowadziłem coaching. W Saint-Gobain Distribution Sweden AB, jako koordynator procesów, testowałem i konfigurowałem system, robiłem analizy oraz mapy procesów i procedury. Dziś, jako Supply Chain Specialist, usprawniam przepływy logistyczne według zasad Lean i dbam o to, żeby nowe sposoby pracy były stosowane na co dzień.</p>
+      </div>
     </div>
   </section>
 
